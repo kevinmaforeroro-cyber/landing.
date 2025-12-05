@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaLab · Laboratorio de Idiomas Interactivo</title>
+
+<!-- ➜ ESTILOS DE n8n CHAT -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#0b1e3f;
+  --panel:#132544;
+  --ink:#eef6ff;
+  --accent:#4ea8ff;
+  --border:#1e3558;
+}
+
+body{
+  margin:0;
+  font-family:system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+header{
+  position:sticky;
+  top:0;
+  background:rgba(11,30,63,.85);
+  backdrop-filter:blur(6px);
+  padding:1rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  z-index:1000;
+}
+
+header .logo{
+  font-weight:700;
+  font-size:1.2rem;
+}
+
+nav a{
+  margin-left:1.2rem;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:0.95rem;
+}
+
+nav a:hover{
+  color:var(--accent);
+}
+
+.menu-btn{
+  display:none;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+
+.hero{
+  padding:6rem 2rem 5rem;
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.hero .badge{
+  display:inline-block;
+  background:var(--panel);
+  padding:0.4rem 1rem;
+  border-radius:20px;
+  font-size:0.85rem;
+  opacity:.9;
+  margin-bottom:1rem;
+}
+
+.hero h1{
+  font-size:2.8rem;
+  margin:0.5rem 0;
+}
+
+.hero p{
+  font-size:1.1rem;
+  max-width:650px;
+  margin:auto;
+  opacity:.9;
+}
+
+.ctas{
+  margin-top:2rem;
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+}
+
+.btn{
+  background:var(--accent);
+  padding:0.8rem 1.6rem;
+  color:#000;
+  font-weight:600;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.btn-outline{
+  border:1px solid var(--accent);
+  color:var(--accent);
+  background:none;
+}
+
+section{
+  padding:4rem 2rem;
+  max-width:1000px;
+  margin:auto;
+}
+
+h2{
+  margin-bottom:1rem;
+}
+
+p.sec-intro{
+  opacity:.9;
+  max-width:700px;
+}
+
+.services-grid{
+  margin-top:2.5rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.2rem;
+}
+
+.card{
+  background:var(--panel);
+  padding:1.5rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.card h3{
+  margin-top:0;
+}
+
+.tags{
+  margin-top:0.6rem;
+}
+
+.tag{
+  display:inline-block;
+  background:rgba(255,255,255,.1);
+  padding:0.2rem 0.6rem;
+  border-radius:5px;
+  font-size:0.75rem;
+  margin-right:0.3rem;
+}
+
+.steps{
+  margin-top:2rem;
+  display:grid;
+  gap:1.5rem;
+}
+
+.step{
+  background:var(--panel);
+  padding:1.5rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.clients-logos{
+  margin-top:2rem;
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+.placeholder-logo{
+  width:120px;
+  height:50px;
+  background:rgba(255,255,255,.1);
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+
+details{
+  background:var(--panel);
+  padding:1rem 1.3rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin-bottom:1rem;
+}
+
+form{
+  margin-top:2rem;
+  display:grid;
+  gap:1rem;
+  max-width:500px;
+}
+
+input, textarea, select{
+  padding:0.8rem;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:#0f213f;
+  color:var(--ink);
+}
+
+button{
+  padding:0.8rem;
+  border:none;
+  border-radius:6px;
+  background:var(--accent);
+  font-weight:600;
+}
+
+footer{
+  text-align:center;
+  padding:2rem;
+  opacity:.6;
+  font-size:0.9rem;
+}
+
+@media(max-width:700px){
+  nav{
+    display:none;
+    flex-direction:column;
+    background:var(--panel);
+    padding:1rem;
+    margin-top:1rem;
+  }
+  nav.open{
+    display:flex;
+  }
+  nav a{
+    margin:0.5rem 0;
+  }
+  .menu-btn{
+    display:block;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LinguaLab</div>
+
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+  <nav id="menu">
+    <a href="#servicios">Servicios</a>
+    <a href="#metodologia">Metodología</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="badge">Laboratorio de Idiomas · Online</div>
+  <h1>Aprende idiomas con un enfoque moderno y práctico</h1>
+  <p>LinguaLab combina tutorías personalizadas, ejercicios interactivos y sesiones de conversación para ayudarte a dominar un nuevo idioma de forma dinámica.</p>
+
+  <div class="ctas">
+    <a class="btn" href="#contacto">Comenzar ahora</a>
+    <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+  </div>
+</section>
+
+<section id="servicios">
+  <h2>Servicios</h2>
+  <p class="sec-intro">Soluciones diseñadas para estudiantes y profesionales que buscan dominar un idioma de forma clara y efectiva.</p>
+
+  <div class="services-grid">
+    <div class="card">
+      <h3>Tutorías personalizadas</h3>
+      <p>Clases 1:1 adaptadas a tu nivel y objetivos.</p>
+      <div class="tags">
+        <span class="tag">Individual</span>
+        <span class="tag">Flexible</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Programas intensivos</h3>
+      <p>Entrenamiento rápido para profesionales que necesitan resultados.</p>
+      <div class="tags">
+        <span class="tag">Business</span>
+        <span class="tag">Avanzado</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Laboratorio de conversación</h3>
+      <p>Sesiones prácticas para mejorar fluidez y confianza.</p>
+      <div class="tags">
+        <span class="tag">Conversación</span>
+        <span class="tag">Online</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Evaluaciones de nivel</h3>
+      <p>Pruebas diagnósticas para medir tu progreso.</p>
+      <div class="tags">
+        <span class="tag">Pruebas</span>
+        <span class="tag">Reporte</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recursos interactivos</h3>
+      <p>Ejercicios digitales, audios y actividades prácticas.</p>
+      <div class="tags">
+        <span class="tag">Digital</span>
+        <span class="tag">Práctico</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metodologia">
+  <h2>Cómo funciona</h2>
+  <p class="sec-intro">Un enfoque claro y orientado a resultados, sin complicaciones.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>1. Evaluación inicial</h3>
+      <p>Analizamos tu nivel actual y tus objetivos.</p>
+    </div>
+
+    <div class="step">
+      <h3>2. Plan personalizado</h3>
+      <p>Diseñamos un camino de aprendizaje adaptado a ti.</p>
+    </div>
+
+    <div class="step">
+      <h3>3. Sesiones prácticas</h3>
+      <p>Clases, ejercicios interactivos y conversación guiada.</p>
+    </div>
+
+    <div class="step">
+      <h3>4. Seguimiento</h3>
+      <p>Monitoreo constante de tu progreso y ajustes al plan.</p>
+    </div>
+  </div>
+</section>
+
+<section id="clientes">
+  <h2>Clientes y experiencias</h2>
+  <p class="sec-intro">Hemos trabajado con estudiantes, profesionales y equipos que buscan dominar un idioma de manera práctica.</p>
+
+  <div class="clients-logos">
+    <div class="placeholder-logo"></div>
+    <div class="placeholder-logo"></div>
+    <div class="placeholder-logo"></div>
+    <div class="placeholder-logo"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Preguntas frecuentes</h2>
+
+  <details>
+    <summary>¿Necesito tener un nivel previo?</summary>
+    <p>No, trabajamos desde nivel básico hasta avanzado.</p>
+  </details>
+
+  <details>
+    <summary>¿Las clases son online?</summary>
+    <p>Sí, todas las sesiones se realizan de forma virtual.</p>
+  </details>
+
+  <details>
+    <summary>¿Puedo elegir mis horarios?</summary>
+    <p>Ofrecemos horarios flexibles según tu disponibilidad.</p>
+  </details>
+
+  <details>
+    <summary>¿Cómo realizo los pagos?</summary>
+    <p>Se ofrecen múltiples métodos seguros según tu país.</p>
+  </details>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p class="sec-intro">Completa el formulario y te responderemos pronto.</p>
+
+  <form>
+    <input type="text" placeholder="Tu nombre" required>
+    <input type="email" placeholder="Tu email" required>
+    <select>
+      <option>Selecciona un servicio</option>
+      <option>Tutorías personalizadas</option>
+      <option>Programas intensivos</option>
+      <option>Laboratorio de conversación</option>
+      <option>Evaluación de nivel</option>
+    </select>
+    <textarea rows="5" placeholder="Tu mensaje"></textarea>
+    <button>Enviar</button>
+  </form>
+
+  <!-- ➜ IFRAME DEL GOOGLE FORM -->
+  <div style="margin-top:3rem;">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdcgySzJvGDGrMbDONIH1RT0Jnvb8AnUuh2AjL_m6boJhYR7Q/viewform?embedded=true"
+      width="640" height="856" frameborder="0" marginheight="0" marginwidth="0">
+      Cargando…
+    </iframe>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  LinguaLab © 2025 – Laboratorio de Idiomas Interactivo
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("open");
+}
+
+// Suavizar scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener("click",function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior:"smooth"
+    });
+  });
+});
+</script>
+
+<!-- ➜ SCRIPT DEL CHAT DE n8n -->
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://mateoforero.app.n8n.cloud/webhook/b27b0122-f27e-4010-ba84-96f260aa5214/chat'
+	});
+</script>
+
+</body>
+</html>
